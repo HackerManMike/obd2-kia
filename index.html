@@ -1,48 +1,167 @@
 <!doctype html>
 <html lang="pl">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>OBD2 AI — diagnostyka Kia cee’d</title>
-<meta name="description" content="Darmowy, niezależny program diagnostyczny dla Kia cee’d I generacji. Odczyty OBD2 na żywo, diagnostyka i tryb demo. Pobierz wersję beta na Windows.">
-<meta property="og:type" content="website"><meta property="og:title" content="OBD2 AI — poznaj swoją Kię od środka">
-<meta property="og:description" content="Darmowy program diagnostyczny dla Kia cee’d I generacji. Windows, ELM327 Bluetooth, bez instalacji.">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Skaner OBD2 do Kia Ceed I | OBD2 AI</title>
+<meta name="theme-color" content="#060e16">
+<meta name="description" content="Darmowy program do diagnostyki Kia Ceed I na Windows. Odczyt błędów silnika, parametry na żywo i zapis pomiarów. Adapter zgodny z ELM327 przez USB lub Bluetooth.">
+<link rel="canonical" href="https://hackermanmike.github.io/obd2-kia/">
 <meta property="og:url" content="https://hackermanmike.github.io/obd2-kia/">
-<meta name="theme-color" content="#0b1019">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pl_PL">
+<meta property="og:title" content="Kia Ceed I | Skaner OBD2">
+<meta property="og:description" content="Darmowy program na Windows. Odczyt błędów silnika, wykresy i zapis pomiarów.">
+<meta property="og:image" content="https://hackermanmike.github.io/obd2-kia/kia-ceed-off.webp">
+<meta property="og:image:alt" content="Kia Ceed I z kokpitu OBD2 AI">
+<meta property="og:image:width" content="1344"><meta property="og:image:height" content="756">
+<meta name="twitter:card" content="summary_large_image">
 <style>
-:root{color-scheme:dark;--bg:#0b1019;--panel:#111a28;--panel2:#0e1724;--line:#24364b;--muted:#a1b1c5;--text:#f2f6fa;--cyan:#59d6ef;--green:#73e8b3;--orange:#f0bb72;--max:1180px}
-*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:84px}body{margin:0;color:var(--text);background:var(--bg);font:16px/1.65 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}a{color:inherit;text-decoration:none}a:focus-visible,summary:focus-visible{outline:2px solid var(--cyan);outline-offset:5px}button,a,summary{-webkit-tap-highlight-color:transparent}.wrap{max-width:var(--max);margin:auto;padding-inline:32px}.header{position:sticky;top:0;z-index:10;background:#0b1019ee;border-bottom:1px solid #263549;backdrop-filter:blur(16px)}.nav{display:flex;align-items:center;justify-content:space-between;gap:24px;min-height:74px}.logo{display:flex;align-items:center;gap:11px;font-size:19px;font-weight:800;letter-spacing:-.5px;white-space:nowrap}.logo .mark{display:grid;place-items:center;width:34px;height:34px;border-radius:9px;background:var(--cyan);color:#082230;font-size:21px;font-weight:900}.logo small{display:block;color:var(--muted);font-size:10px;font-weight:650;letter-spacing:1.6px;line-height:1}.links{display:flex;gap:25px;align-items:center;font-size:13px;font-weight:650;color:#b9c9d8}.links a:hover{color:var(--cyan)}.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;border-radius:8px;padding:13px 22px;font-weight:750;line-height:1.2;transition:background .2s,transform .2s;border:1px solid transparent}.btn:hover{transform:translateY(-2px)}.primary{background:var(--cyan);color:#06202c;box-shadow:0 10px 35px #35ccea26}.primary:hover{background:#a2efff}.secondary{border-color:#3a4b60;color:#d9e7f2;background:#142032}.secondary:hover{background:#203248}.mini{min-height:38px;padding:10px 16px;font-size:13px}
-.hero{position:relative;overflow:hidden;padding:88px 0 75px;background:radial-gradient(ellipse at 82% 34%,#16435873,transparent 58%),linear-gradient(180deg,#0d1624,#0b1019)}.hero:before{content:"";position:absolute;inset:0;opacity:.14;background-image:linear-gradient(#8ccae513 1px,transparent 1px),linear-gradient(90deg,#8ccae513 1px,transparent 1px);background-size:35px 35px;pointer-events:none}.hero-grid{position:relative;display:grid;grid-template-columns:1fr 1.15fr;align-items:center;gap:54px}.eyebrow{display:flex;align-items:center;gap:12px;color:#c2d0db;font-size:13px;font-weight:650;margin-bottom:20px}.tag{display:inline-block;background:#16323f;border:1px solid #2e7181;color:#92e7f3;font-size:11px;letter-spacing:.7px;padding:3px 9px;border-radius:4px;font-weight:750}.hero h1{font-size:clamp(43px,4.7vw,65px);line-height:1.06;font-weight:820;letter-spacing:-.065em;margin:0 0 23px}.hero h1 span{display:block;color:var(--cyan)}.hero p{font-size:17px;color:#b5c5d5;max-width:48ch;margin:0 0 29px}.cta{display:flex;flex-wrap:wrap;gap:12px}.platform{display:flex;gap:15px;flex-wrap:wrap;color:#a6bbc9;font-size:12px;margin:17px 0 0}.platform span:before{content:"✓";color:var(--green);margin-right:5px}
-.dashboard{position:relative;border:1px solid #335168;border-radius:15px;padding:12px;background:#0b131f;box-shadow:0 25px 70px #0008,0 0 60px #36c4e118;overflow:hidden}.dash-top{display:flex;align-items:center;justify-content:space-between;gap:10px;color:#dce7f1;border-bottom:1px solid #293a4c;padding:7px 7px 15px;font-size:12px;font-weight:700}.dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#79edb3;box-shadow:0 0 12px #79edb3;margin-right:5px}.demo{color:#7eeac0;font-size:10px}.gauges{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:18px 4px 11px}.gauge-card{padding:9px 5px 13px;background:linear-gradient(#172638,#0e1926);border:1px solid #2d4357;border-radius:9px;text-align:center}.gauge-card .label{font-size:10px;letter-spacing:.6px;color:#a9bacd;font-weight:650}.dial{position:relative;width:min(100%,170px);aspect-ratio:1;margin:7px auto 0;border-radius:50%;background:conic-gradient(from 220deg,#f3b568 0deg 92deg,#33465c 92deg 280deg,transparent 280deg);display:grid;place-items:center}.dial.blue{background:conic-gradient(from 220deg,#5fd0ee 0deg 125deg,#33465c 125deg 280deg,transparent 280deg)}.dial:before{content:"";position:absolute;inset:7px;border-radius:50%;background:#101b28;border:1px solid #30455b}.dial:after{content:"";position:absolute;inset:12px;border-radius:50%;border:1px dashed #516278;opacity:.7}.dial-content{position:relative;z-index:1;display:grid;place-items:center;gap:1px}.dial strong{color:#f3b568;font-size:clamp(27px,4vw,47px);letter-spacing:-2px;line-height:1;font-variant-numeric:tabular-nums}.dial.blue strong{color:#5fd0ee}.dial small{font-size:11px;color:#9eb0c2}.needle{position:absolute;height:34%;width:2px;left:calc(50% - 1px);top:16%;transform-origin:50% 100%;transform:rotate(-48deg);background:linear-gradient(#ffc879,transparent);z-index:2;opacity:.75}.blue .needle{transform:rotate(0deg);background:linear-gradient(#87ecff,transparent)}.telemetry{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:2px 4px 10px}.telemetry div{background:#121f2e;border:1px solid #2b4257;border-radius:6px;padding:9px 8px;display:grid;gap:2px}.telemetry small{font-size:9px;color:#a7bacb}.telemetry strong{font-size:16px;font-variant-numeric:tabular-nums;color:#85e6bd}.telemetry div:nth-child(2) strong{color:#81d9ee}.chart{border:1px solid #2b4257;border-radius:8px;margin:4px;background:linear-gradient(#132234,#0d1724);padding:11px 12px}.chart-head{display:flex;justify-content:space-between;font-size:10px;color:#a7bacb;font-weight:650}.bars{height:60px;display:flex;align-items:end;gap:4px;margin-top:8px;background:repeating-linear-gradient(to top,#2b45592f 0 1px,transparent 1px 15px)}.bars i{display:block;flex:1;background:linear-gradient(#52cbe6,#1a687b);border-radius:2px 2px 0 0;height:var(--h);opacity:.85}.preview-note{font-size:11px;color:#a1b3c3;text-align:center;margin:10px 0 0}.statusbar{border-top:1px solid #233345;border-bottom:1px solid #233345;background:#101926}.status-grid{display:grid;grid-template-columns:repeat(3,1fr);padding-block:21px;text-align:center;gap:12px}.status-grid div{display:grid;gap:0;line-height:1.5}.status-grid div+div{border-left:1px solid #2d3e50}.status-grid b{font-size:17px}.status-grid small{font-size:12px;color:#a6b6c8}
-section{padding:70px 0}.section-title{font-size:clamp(29px,4vw,40px);margin:0 0 11px;letter-spacing:-.045em;line-height:1.2}.lead{color:var(--muted);margin:0 0 29px;max-width:70ch}.features{display:grid;grid-template-columns:repeat(4,1fr);gap:15px}.feature{padding:22px;border-radius:12px;border:1px solid var(--line);background:linear-gradient(145deg,#172434,#101a27)}.feature .glyph{width:37px;height:37px;border:1px solid #2d6171;background:#153544;display:grid;place-items:center;border-radius:8px;color:#7ce6f8;font-size:22px;line-height:1;font-weight:700;margin-bottom:20px}.feature h3{margin:0 0 6px;font-size:16px}.feature p{font-size:14px;color:var(--muted);margin:0}.section-soft{background:#0e1723;border-block:1px solid #223044}.requirements{display:grid;grid-template-columns:.9fr 1.1fr;gap:48px;align-items:start}.requirements h2{margin-bottom:13px}.device{display:flex;align-items:flex-start;gap:14px;padding:17px 0;border-bottom:1px solid #26374b}.device:last-child{border-bottom:0}.device .icon{flex:none;font-size:22px;line-height:1.5}.device b{display:block}.device p{margin:3px 0 0;font-size:14px;color:var(--muted)}.steps{display:grid;gap:9px;margin:0;padding:0;list-style:none}.steps li{display:flex;align-items:flex-start;gap:15px;border:1px solid var(--line);background:#111c2a;border-radius:9px;padding:14px 17px}.num{flex:none;width:29px;height:29px;background:#1a3b4c;border:1px solid #34657b;border-radius:7px;display:grid;place-items:center;color:var(--cyan);font-size:13px;font-weight:800}.steps b{display:block}.steps small{display:block;color:var(--muted);font-size:13px;line-height:1.5;margin:3px 0 0}.faq{max-width:880px}.faq details{border-bottom:1px solid #2a394b;padding:15px 0}.faq summary{font-weight:650;cursor:pointer;color:#dce7f1}.faq details p{color:var(--muted);font-size:15px;margin:10px 0 4px}.support{padding:30px 0 65px}.support-box{background:radial-gradient(ellipse at 90% 30%,#503f2d55,transparent 65%),#121e2c;border:1px solid #3c4656;border-radius:14px;padding:34px;display:flex;gap:24px;align-items:center;justify-content:space-between}.support-box h2{font-size:24px;margin:0 0 8px;letter-spacing:-.025em}.support-box p{max-width:66ch;color:#b9c6d3;margin:0}.coffee{background:#f2bd78;color:#342312;flex:none}.coffee:hover{background:#ffdbab}footer{border-top:1px solid #29394c;padding:28px 0;color:#a4b1c2;font-size:13px}.footer-content{display:flex;align-items:start;gap:25px;justify-content:space-between}.footer-content p{margin:5px 0 0;max-width:64ch}.footer-links{display:flex;gap:18px;flex-wrap:wrap}.footer-links a:hover{color:var(--cyan)}
-@media(max-width:900px){.hero{padding:62px 0}.hero-grid{grid-template-columns:1fr;gap:36px}.hero p{max-width:60ch}.dashboard{max-width:580px}.features{grid-template-columns:repeat(2,1fr)}.requirements{gap:24px}.links{gap:15px}.links a:not(.btn){display:none}}@media(max-width:560px){.wrap{padding-inline:19px}.nav{min-height:65px}.logo{font-size:17px}.logo .mark{width:31px;height:31px}.links{gap:5px}.hero{padding:43px 0 40px}.hero h1{font-size:clamp(40px,11vw,54px)}.hero p{font-size:16px}.cta .btn{width:100%}.dashboard{padding:8px;border-radius:12px}.gauges{gap:7px}.telemetry{gap:5px}.telemetry div{padding:7px 5px}.telemetry strong{font-size:15px}.status-grid{gap:5px;padding-block:15px}.status-grid b{font-size:13px}.status-grid small{font-size:10px}.section-title{font-size:30px}section{padding:48px 0}.features{grid-template-columns:1fr 1fr;gap:9px}.feature{padding:15px}.feature h3{font-size:15px}.feature p{font-size:13px}.requirements{grid-template-columns:1fr;gap:28px}.support-box{padding:22px;flex-direction:column;align-items:start}.support-box .btn{width:100%}.footer-content{flex-direction:column;gap:16px}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
-</style></head>
-<body>
-<header class="header"><div class="wrap nav"><a class="logo" href="#" aria-label="OBD2 AI – strona główna"><span class="mark" aria-hidden="true">⌁</span><span>OBD2<span style="color:var(--cyan)"> AI</span><small>KIA CEE’D</small></span></a><nav class="links" aria-label="Nawigacja"><a href="#funkcje">Funkcje</a><a href="#start">Jak zacząć</a><a href="#faq">FAQ</a><a class="btn primary mini" href="#pobierz">Pobierz ↓</a></nav></div></header>
+:root{color-scheme:dark;--bg:#060e16;--ink:#f2f7fc;--accent:#69ddfa;--line:#213241;--muted:#a9bacb;--warm:#f6c486;font-family:"Segoe UI",Inter,system-ui,sans-serif;scroll-padding-top:80px}
+*{box-sizing:border-box}
+body,h1,h2,h3,p,ul,ol{margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+a,summary{touch-action:manipulation}
+a:hover,summary:hover{color:var(--accent)}
+a:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:5px;border-radius:4px}
+svg{width:1.3em;height:1.3em;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.wrap{width:min(86%,1190px);margin-inline:auto}
+header{position:sticky;top:0;background:#060e16f5;z-index:10;border-bottom:1px solid #ffffff14;backdrop-filter:blur(14px)}
+nav,.brand,.coffee,nav .links,.actions,.btn,.info,footer .wrap,.footlinks{display:flex;align-items:center}
+nav{height:78px;justify-content:space-between;font-size:14px;font-weight:550}
+.brand{font-size:23px;font-weight:850;letter-spacing:-.045em;line-height:1;gap:11px;color:white}
+.brand svg{height:38px;width:40px;color:var(--accent);stroke-width:2}
+.brand b{color:var(--accent);font-weight:inherit}
+nav .links{gap:clamp(20px,3vw,48px);color:#c3d0dd}
+.coffee{gap:10px;padding:9px 16px;border:1px solid #46515b;border-radius:9px}
+.coffee svg{color:var(--warm)}
+.coffee:hover{background:#ffbc7510;border-color:#ffc57f80;color:var(--warm)}
+.hero{overflow:hidden;position:relative}
+.hero .wrap{position:relative;display:grid;align-content:center;min-height:clamp(522px,42.5vw,615px);padding-block:58px 62px;isolation:isolate}
+.hero img{position:absolute;z-index:-1;top:48%;left:29%;transform:translateY(-50%);width:84%;height:auto;mask-image:linear-gradient(to right,transparent,#000 17%,#000 85%,transparent),linear-gradient(to bottom,transparent,#000 20%,#000 84%,transparent);mask-composite:intersect;pointer-events:none}
+h1{font-size:clamp(52px,5.55vw,78px);font-weight:780;line-height:1.055;letter-spacing:-.055em}
+h1 span{display:block;color:var(--accent)}
+.intro{font-size:clamp(17px,1.35vw,19px);color:#c4d2df;width:40%;line-height:1.58;margin:23px 0 32px;text-wrap:pretty}
+.actions{gap:14px}
+.btn{justify-content:center;gap:10px;background:var(--accent);padding:15px 23px;font-size:16px;font-weight:700;color:#042331;line-height:1.35;border-radius:9px;min-height:54px}
+.btn:hover{color:#052839;background:#a5eeff}
+.btn svg{stroke-width:2.1}
+.info{gap:10px;color:var(--muted);font-size:13px;margin-top:16px;flex-wrap:wrap}
+.info a{color:#b7d5e0;text-underline-offset:3px;text-decoration:underline;text-decoration-color:#55717a}
+.info a:hover{color:var(--accent)}
+.info i{display:block;height:3px;width:3px;background:#627b90;border-radius:50%}
+.strip{background:#0b1621;border-block:1px solid var(--line)}
+.strip ul{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);padding-block:39px 43px}
+.strip li{padding-inline:clamp(19px,2.4vw,36px);border-left:1px solid var(--line)}
+.strip li:first-child{padding-left:0;border-left:0}
+.strip li:last-child{padding-right:0}
+.strip svg{width:30px;height:30px;color:var(--accent);stroke-width:1.55;display:block;margin-bottom:16px}
+h3{font-size:18px;font-weight:650;line-height:1.35;letter-spacing:-.023em}
+.strip p,.guide p,details p,.help p{font-size:15px;color:var(--muted);margin-top:7px;line-height:1.65;text-wrap:pretty}
+.section{display:grid;grid-template-columns:39% 1fr;padding-block:76px;border-bottom:1px solid var(--line)}
+h2{font-size:clamp(28px,2.6vw,36px);line-height:1.22;letter-spacing:-.04em;font-weight:700}
+.guide ol{list-style:none;counter-reset:item}
+.guide li{position:relative;padding-left:61px;counter-increment:item}
+.guide li+li{margin-top:37px}
+.guide li:before{content:counter(item);position:absolute;top:-3px;left:0;display:grid;place-items:center;width:36px;height:36px;color:var(--accent);border:1px solid #326175;background:#0b2230;border-radius:50%;font-weight:650;font-size:16px}
+.guide li:not(:last-child):after{content:"";position:absolute;left:18px;top:42px;height:calc(100% - 15px);width:1px;background:var(--line)}
+.guide b{color:#d9e7f2;font-weight:600}
+.guide .hint{max-width:31ch;margin:16px 30px 0 0}
+details{border-bottom:1px solid var(--line)}
+details:last-child{border-bottom:0}
+summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:20px;font-size:17px;font-weight:600;padding:19px 0}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"+";font:24px/1 system-ui;color:var(--accent)}
+details[open] summary:after{content:"−"}
+details p{margin:0 32px 21px 0}
+details a,.help a{color:var(--accent);text-decoration:underline;text-underline-offset:4px}
+.questions{margin-top:-15px}
+.help{padding-block:48px;display:flex;align-items:center;justify-content:space-between;gap:32px}
+.help h2{font-size:24px}
+.help a{display:inline-flex;align-items:center;gap:8px;white-space:nowrap;font-weight:600;font-size:15px;text-decoration:none}
+footer{background:#09141e;border-top:1px solid var(--line);font-size:13px;color:var(--muted)}
+footer .wrap{justify-content:space-between;padding-block:25px;gap:18px}
+.footlinks{gap:24px}
+.footlinks a{white-space:nowrap}
+@media(min-width:1500px){.hero .wrap{min-height:645px}.hero img{width:90%;left:26%}}
+@media(max-width:1050px){.wrap{width:90%}.hero .wrap{min-height:470px}.hero img{width:86%;left:30%}.intro{width:43%}.strip p{font-size:14px}.section{grid-template-columns:36% 1fr}.strip li{padding-inline:18px}}
+@media(max-width:840px){nav{height:68px}.hero .wrap{min-height:425px}.hero img{width:83%;left:33%}h1{font-size:5.95vw}.intro{font-size:16px;margin-block:18px 22px}.info{font-size:12px;gap:8px}.strip ul{grid-template-columns:1fr 1fr;gap:34px 40px}.strip li{padding:0;border:0}.strip svg{margin-bottom:10px}.section{padding-block:48px;grid-template-columns:1fr;gap:34px}.guide .hint{max-width:none;margin:10px 0 0}.help{padding-block:35px}footer .wrap{align-items:flex-start;flex-direction:column}}
+@media(max-width:680px){
+:root{scroll-padding-top:66px}
+.wrap{width:88%}nav{height:64px}.brand{font-size:20px;gap:8px}.brand svg{width:33px}nav .links{display:none}.coffee{font-size:13px;padding:7px 12px;gap:7px}
+.hero .wrap{text-align:center;padding:35px 0 34px;display:flex;flex-direction:column;align-items:center}
+.hero h1{font-size:clamp(39px,10.8vw,56px);line-height:1.03}
+.hero img{position:relative;left:auto;top:auto;width:min(151%,740px);transform:none;margin:-7% 0 -7%;mask-image:linear-gradient(to bottom,transparent,#000 21%,#000 83%,transparent)}
+.intro{width:100%;margin:12px 0 23px;max-width:400px;text-wrap:balance;font-size:16px}
+.actions{width:100%;max-width:365px}.btn{width:100%;padding:14px;font-size:16px;min-height:51px}
+.info{margin-top:14px;font-size:12px;gap:7px;justify-content:center}
+.strip ul{gap:26px 20px;padding-block:30px}.strip h3{font-size:16px}.strip p{font-size:14px;line-height:1.5}.strip svg{width:26px;height:26px}
+.guide li{padding-left:48px}.guide li:before{height:30px;width:30px;font-size:14px;top:-2px}.guide li:not(:last-child):after{left:15px;top:36px;height:calc(100% - 16px)}.guide li+li{margin-top:28px}.guide h3{font-size:17px}
+summary{font-size:16px;gap:14px}.section{padding-block:39px}.help{flex-direction:column;align-items:start;gap:16px}.footlinks{gap:16px;flex-wrap:wrap}
+}
+@media(max-width:370px){.strip ul{grid-template-columns:1fr}.strip li{position:relative;padding-left:42px}.strip svg{position:absolute;left:0}.info{font-size:11px}.coffee{padding:7px 9px}}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}a,summary{transition:color .18s,background .18s,border-color .18s}}
+</style>
+</head>
+<body id="gora">
+<header>
+<nav class="wrap" aria-label="Menu główne">
+<a class="brand" href="#gora" aria-label="OBD2 AI">
+<svg viewBox="0 0 36 32" aria-hidden="true"><path stroke-width="3.3" d="M4.6 24a15 15 0 1 1 26.8 0"/><path d="m8 12 2 1m8-6v2m-6-1 1 2m14 7 2 .3M7 18H5"/><path fill="currentColor" d="m16.2 18.7 10.1-9-6.4 11.7a2.4 2.4 0 1 1-3.7-2.7Z"/><path d="M12 28h12"/></svg>
+<span>OBD2 <b>AI</b></span></a>
+<div class="links"><a href="#funkcje">Funkcje</a><a href="#start">Jak zacząć</a><a href="#faq">Pytania</a><a href="#zglos">Zgłoś błąd</a></div>
+<a class="coffee" href="https://suppi.pl/mich" target="_blank" rel="noopener">
+<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h14v6a5 5 0 0 1-5 5H8a5 5 0 0 1-5-5zM17 10h2a3 3 0 0 1 0 6h-2M6 3v2m4-3v3m4-2v2"/></svg>Postaw kawę</a>
+</nav>
+</header>
 <main>
-<section class="hero" id="pobierz"><div class="wrap hero-grid">
-<div><div class="eyebrow"><span class="tag">v0.9 BETA</span> Niezależny projekt pasjonata</div><h1>Poznaj swoją Kię <span>od środka.</span></h1><p>Darmowa diagnostyka Kia cee’d I generacji. Zobacz parametry silnika na żywo, sprawdź błędy ECU i lepiej poznaj swój samochód – bez abonamentu.</p>
-<div class="cta"><a class="btn primary" href="https://github.com/HackerManMike/obd2-kia/releases/download/v0.9-beta/OBD2_AI_Kia_Ceed_v0.9_Beta.zip" target="_blank" rel="noopener">↓ &nbsp; Pobierz na Windows</a><a class="btn secondary" href="#start">Jak uruchomić</a></div>
-<div class="platform"><span>Bezpłatny</span><span>Windows 10/11 x64</span><span>ZIP 12,7 MB</span><span>ELM327 Bluetooth</span></div></div>
-<div>
-<div class="dashboard" aria-label="Grafika poglądowa kokpitu OBD2 z przykładowymi danymi demonstracyjnymi"><div class="dash-top"><span>OBD2 AI / Kia cee’d</span><span class="demo"><i class="dot"></i> DANE DEMO</span></div>
-<div class="gauges"><div class="gauge-card"><div class="label">OBROTY SILNIKA</div><div class="dial"><i class="needle"></i><div class="dial-content"><strong>2 180</strong><small>obr./min</small></div></div></div><div class="gauge-card"><div class="label">PRĘDKOŚĆ</div><div class="dial blue"><i class="needle"></i><div class="dial-content"><strong>64</strong><small>km/h</small></div></div></div></div>
-<div class="telemetry"><div><small>PŁYN CHŁODZĄCY</small><strong>89°C</strong></div><div><small>ŁADOWANIE</small><strong>14.2 V</strong></div><div><small>OBD / ECU</small><strong>Połączono</strong></div></div>
-<div class="chart"><div class="chart-head"><span>PRZYKŁADOWY WYKRES ODCZYTÓW</span><span>LIVE</span></div><div class="bars" aria-hidden="true"><i style="--h:18%"></i><i style="--h:25%"></i><i style="--h:30%"></i><i style="--h:22%"></i><i style="--h:44%"></i><i style="--h:55%"></i><i style="--h:47%"></i><i style="--h:38%"></i><i style="--h:42%"></i><i style="--h:60%"></i><i style="--h:74%"></i><i style="--h:63%"></i><i style="--h:80%"></i><i style="--h:85%"></i><i style="--h:71%"></i><i style="--h:68%"></i><i style="--h:59%"></i><i style="--h:48%"></i><i style="--h:54%"></i><i style="--h:76%"></i><i style="--h:94%"></i><i style="--h:83%"></i><i style="--h:70%"></i><i style="--h:56%"></i><i style="--h:48%"></i><i style="--h:61%"></i><i style="--h:72%"></i><i style="--h:49%"></i><i style="--h:39%"></i><i style="--h:55%"></i><i style="--h:64%"></i><i style="--h:76%"></i><i style="--h:86%"></i><i style="--h:67%"></i><i style="--h:57%"></i><i style="--h:51%"></i><i style="--h:43%"></i><i style="--h:60%"></i><i style="--h:74%"></i><i style="--h:61%"></i></div></div>
-</div><p class="preview-note">Wizualizacja poglądowa interfejsu — przykładowe dane, nie rzeczywisty odczyt ECU.</p></div>
-</div></section>
-<div class="statusbar"><div class="wrap status-grid"><div><b>0 zł</b><small>bez abonamentu</small></div><div><b>Windows</b><small>wersja przenośna</small></div><div><b>Kia cee’d I</b><small>projekt w fazie testów</small></div></div></div>
-<section id="funkcje"><div class="wrap"><h2 class="section-title">Co potrafi OBD2 AI?</h2><p class="lead">Najważniejsze funkcje w jednym czytelnym kokpicie. Dostępność pomiarów zależy od wersji silnika, sterownika ECU i adaptera.</p><div class="features">
-<article class="feature"><div class="glyph" aria-hidden="true">◴</div><h3>Parametry na żywo</h3><p>Obroty, prędkość, temperatura płynu chłodzącego i inne dostępne odczyty OBD2.</p></article>
-<article class="feature"><div class="glyph" aria-hidden="true">⌕</div><h3>Diagnostyka ECU</h3><p>Odczyt kodów błędów (bez kasowania), testy i diagnostyka prowadzona.</p></article>
-<article class="feature"><div class="glyph" aria-hidden="true">⌁</div><h3>Wykresy i zapisy</h3><p>Obserwuj zmiany parametrów i zapisuj dane do dalszej analizy.</p></article>
-<article class="feature"><div class="glyph" aria-hidden="true">▷</div><h3>Tryb demonstracyjny</h3><p>Sprawdź wygląd i działanie programu bez podłączania samochodu.</p></article>
-</div></div></section>
-<section class="section-soft" id="start"><div class="wrap requirements">
-<div><h2 class="section-title">Czego potrzebujesz?</h2><p class="lead">Wystarczy prosty zestaw do domowej diagnostyki.</p>
-<div class="device"><span class="icon" aria-hidden="true">💻</span><div><b>Laptop z Windows 10/11 (64-bit)</b><p>Wersja beta jest przenośna; nie wymaga instalacji Pythona.</p></div></div><div class="device"><span class="icon" aria-hidden="true">🔌</span><div><b>Adapter OBD2 ELM327 Bluetooth</b><p>Adapter musi być widoczny jako port COM (Bluetooth Classic). Samo BLE lub Wi-Fi bez portu COM nie wystarczy.</p></div></div><div class="device"><span class="icon" aria-hidden="true">🚗</span><div><b>Kia cee’d I generacji</b><p>Obsługa poszczególnych wersji silnikowych jest weryfikowana przez testerów.</p></div></div></div>
-<div><h2 class="section-title">Pierwsze uruchomienie</h2><ol class="steps"><li><span class="num">1</span><div><b>Pobierz i rozpakuj ZIP</b><small>Pobierz ZIP z GitHub Releases, wypakuj zawartość do osobnego folderu i przeczytaj START.txt.</small></div></li><li><span class="num">2</span><div><b>Podłącz adapter i sparuj go z laptopem</b><small>Używaj programu tylko w bezpiecznych warunkach, na postoju.</small></div></li><li><span class="num">3</span><div><b>Uruchom plik EXE</b><small>Postępuj zgodnie z instrukcją programu, wybierz swój profil silnikowy i połącz się z OBD2.</small></div></li><li><span class="num">4</span><div><b>Sprawdź odczyty i podziel się opinią</b><small>Jeśli coś nie działa, zgłoś wersję silnika, używany adapter oraz opis problemu. Nie publikuj VIN ani danych prywatnych.</small></div></li></ol></div>
-</div></section>
-<section id="faq"><div class="wrap faq"><h2 class="section-title">Najczęstsze pytania</h2><details open><summary>Czy program jest naprawdę darmowy?</summary><p>Tak. Nie potrzeba subskrypcji ani licencji płatnej. Wsparcie twórcy jest całkowicie dobrowolne.</p></details><details><summary>Czy mogę testować bez skanera OBD2?</summary><p>Tak, dostępny jest tryb demonstracyjny, który pokazuje przykładowe dane.</p></details><details><summary>Czy aplikacja zastępuje profesjonalny skaner?</summary><p>Nie. To niezależny projekt hobbystyczny w fazie beta, a nie zamiennik profesjonalnej diagnostyki warsztatowej. Odczyty i wyniki testów należy traktować jako pomocnicze.</p></details><details><summary>Dlaczego Windows może wyświetlić ostrzeżenie?</summary><p>Wersja beta nie ma podpisu cyfrowego. Nie wyłączaj ochrony systemu. W razie problemu zgłoś autorowi treść komunikatu. Szczegóły wydania i suma kontrolna ZIP są dostępne <a style="color:var(--cyan);text-decoration:underline" href="https://github.com/HackerManMike/obd2-kia/releases/tag/v0.9-beta" target="_blank" rel="noopener">na GitHubie</a>.</p></details><details><summary>Jak zgłosić problem?</summary><p>Możesz zgłosić go <a style="color:var(--cyan);text-decoration:underline" href="https://github.com/HackerManMike/obd2-kia/issues/new" target="_blank" rel="noopener">na GitHubie</a> (wymaga konta). Opisz wersję programu, silnik i adapter oraz to, co się stało.</p></details></div></section>
-<section class="support" id="wsparcie"><div class="wrap"><div class="support-box"><div><h2>☕ Postaw twórcy wirtualną kawę</h2><p>OBD2 AI powstaje w wolnym czasie z pasji do motoryzacji i technologii. Jeśli program Ci się przydał i chcesz wesprzeć jego rozwój — będzie mi bardzo miło. Moja Kia też z pewnością to doceni. 🙂</p></div><a class="btn coffee" href="https://suppi.pl/mich" target="_blank" rel="noopener">Wesprzyj projekt</a></div></div></section>
-</main><footer><div class="wrap footer-content"><div><b>OBD2 AI · niezależny projekt</b><p>Projekt nie jest powiązany z producentem Kia. Wersja v0.9 Beta jest przeznaczona do testów.</p></div><div class="footer-links"><a href="https://github.com/HackerManMike/obd2-kia" target="_blank" rel="noopener">GitHub</a><a href="https://github.com/HackerManMike/obd2-kia/issues" target="_blank" rel="noopener">Zgłoś błąd</a></div></div></footer>
+<section class="hero" id="pobierz">
+<div class="wrap">
+<h1>Kia Ceed I <span>Skaner OBD2</span></h1>
+<img src="kia-ceed-off.webp" width="1344" height="756" fetchpriority="high" alt="Kia Ceed pierwszej generacji w widoku z programu OBD2 AI">
+<p class="intro">Darmowy program do odczytu błędów i&nbsp;parametrów silnika. Do połączenia z autem potrzebujesz adaptera zgodnego z&nbsp;ELM327.</p>
+<div class="actions"><a class="btn" href="https://github.com/HackerManMike/obd2-kia/releases/download/v0.9-beta/OBD2_AI_Kia_Ceed_v0.9_Beta.zip">
+<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg>Pobierz na Windows</a></div>
+<div class="info"><a href="https://github.com/HackerManMike/obd2-kia/releases/tag/v0.9-beta">v0.9 Beta</a><i></i>Windows 10/11 x64<i></i>ZIP 12,7 MB</div>
+</div>
+</section>
+<section class="strip" id="funkcje" aria-label="Funkcje programu">
+<ul class="wrap">
+<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12h4l3-9 5 18 3-9h5"/></svg>
+<h3>Odczyty na żywo</h3><p>Obroty, temperatura płynu, napięcie ładowania i&nbsp;inne parametry silnika.</p></li>
+<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M1 10v7m0-3.5h3M8 4h7m-3.5 0v3M4 9h3l2-2h6l2 3h2v7h-2l-2 3H9l-3-3H4zM19 12h2l2-2v9l-2-2h-2"/></svg>
+<h3>Błędy silnika</h3><p>Sprawdzisz kody błędów zapisane w&nbsp;sterowniku. Program ich nie kasuje.</p></li>
+<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v16a2 2 0 0 0 2 2h16M7 15l4-5 4 3 6-8"/></svg>
+<h3>Wykresy i zapisy</h3><p>Pomiary zapiszesz w&nbsp;pliku CSV i&nbsp;odtworzysz później w&nbsp;programie.</p></li>
+<li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="3" width="20" height="15" rx="2"/><path d="M8 21h8m-4-3v3M10 7.5l5 3-5 3z"/></svg>
+<h3>Tryb demo</h3><p>Bez samochodu i&nbsp;skanera możesz obejrzeć kokpit z&nbsp;przykładowymi odczytami.</p></li>
+</ul>
+</section>
+<section id="start" class="wrap section guide">
+<div><h2>Jak zacząć?</h2><p class="hint">Program działa bez instalacji. W&nbsp;folderze znajdziesz też instrukcję START.txt.</p></div>
+<ol>
+<li><h3>Rozpakuj ZIP i uruchom plik EXE</h3><p>Wybierz w Windows <b>Wyodrębnij wszystkie</b>. Po uruchomieniu programu kokpit otworzy się w&nbsp;przeglądarce. Zostaw okno programu otwarte.</p></li>
+<li><h3>Wybierz wersję silnikową</h3><p>Podaj rocznik, silnik, moc i rodzaj skrzyni biegów. Zapisz profil. Jeśli chcesz tylko obejrzeć program, kliknij <b>Demo</b>.</p></li>
+<li><h3>Podłącz skaner do auta</h3><p>Na postoju podłącz adapter do gniazda OBD2 i włącz zapłon. Sparuj skaner przez Bluetooth w&nbsp;ustawieniach Windows lub podłącz go kablem USB do laptopa.</p></li>
+<li><h3>Sprawdź połączenie</h3><p>W kokpicie kliknij <b>ELM327</b>, wybierz port skanera i zostaw protokół <b>AUTO</b>. Kliknij <b>Połącz</b> i sprawdź, czy widzisz np. temperaturę płynu.</p></li>
+</ol>
+</section>
+<section class="wrap section" id="faq">
+<h2>Częste pytania</h2>
+<div class="questions">
+<details open><summary>Czy skaner musi mieć oznaczenie ELM327?</summary>
+<p>Liczy się zgodność z komendami ELM327. Adapter może łączyć się przez USB lub Bluetooth, jeśli Windows widzi go jako port COM. W przypadku Bluetooth program musi też rozpoznać urządzenie jako skaner OBD. Samo Wi-Fi lub Bluetooth LE bez portu COM nie wystarczy.</p></details>
+<details><summary>Jakie silniki mogę wybrać?</summary><p>W wersji 0.9 Beta są profile benzynowych 1.4, 1.6 i 2.0 CVVT oraz diesli 1.6 i 2.0 CRDi. Dostępne odczyty zależą od sterownika silnika. Rozszerzone odczyty producenta są dostępne tylko dla 1.6 CVVT 122 KM.</p></details>
+<details><summary>Co zrobić, jeśli program nie widzi adaptera?</summary><p>Rozłącz skaner z telefonem. W Menedżerze urządzeń Windows sprawdź, czy adapter ma przypisany port COM. W programie kliknij <b>Odśwież porty</b>. Przy połączeniu USB możesz ręcznie wybrać właściwy port.</p></details>
+<details><summary>Dlaczego Windows wyświetla ostrzeżenie?</summary><p>Ta wersja testowa nie ma podpisu cyfrowego. Nie wyłączaj zabezpieczeń systemu. Jeśli program się nie uruchamia, <a href="#zglos">zgłoś problem</a> i podaj treść komunikatu.</p></details>
+<details><summary>Czy program wysyła moje dane do AI?</summary><p>Nie. Program zapisuje wyniki na komputerze. Jeśli włączysz opcję przygotowania notatki dla AI, sam decydujesz, czy i komu ją przekażesz.</p></details>
+</div>
+</section>
+<section class="wrap help" id="zglos"><div><h2>Coś nie działa?</h2>
+<p>Podaj rocznik, silnik, model skanera i wersję Windows. Ukryj VIN na zrzutach ekranu.</p></div>
+<a href="https://github.com/HackerManMike/obd2-kia/issues/new">Zgłoś błąd na GitHubie <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+</section>
+</main>
+<footer><div class="wrap"><span>OBD2 AI nie jest powiązany z firmą Kia.</span><div class="footlinks"><a href="https://github.com/HackerManMike/obd2-kia">GitHub</a><a href="https://suppi.pl/mich">Postaw kawę</a><a href="#gora">Do góry ↑</a></div></div></footer>
 </body></html>
