@@ -102,6 +102,14 @@ summary{font-size:16px;gap:14px}.section{padding-block:39px}.help{flex-direction
 }
 @media(max-width:370px){.strip ul{grid-template-columns:1fr}.strip li{position:relative;padding-left:42px}.strip svg{position:absolute;left:0}.info{font-size:11px}.coffee{padding:7px 9px}}
 @media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}a,summary{transition:color .18s,background .18s,border-color .18s}}
+
+footer .wrap.stats{flex-direction:row;align-items:center;justify-content:center;gap:0;border-bottom:1px solid var(--line);padding-block:26px}
+.stats>div{display:grid;grid-template-columns:auto auto;align-items:center;justify-content:center;column-gap:15px;flex:0 1 270px;min-width:0}
+.stats>div+div{border-left:1px solid #2a4153}
+.stats svg{grid-row:1/3;color:var(--accent);width:27px;height:27px}
+.stats strong{font-size:25px;font-weight:650;font-variant-numeric:tabular-nums;line-height:1.2;color:var(--ink);overflow-wrap:anywhere}
+.stats span{font-size:14px}
+@media(max-width:600px){.stats>div{display:flex;flex-wrap:wrap;gap:4px 9px;text-align:center;padding:0 4px}.stats span{width:100%;font-size:13px}.stats strong{font-size:22px}.stats svg{width:22px;height:22px}}
 </style>
 </head>
 <body id="gora">
@@ -163,5 +171,45 @@ summary{font-size:16px;gap:14px}.section{padding-block:39px}.help{flex-direction
 <a href="https://github.com/HackerManMike/obd2-kia/issues/new">Zgłoś błąd na GitHubie <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
 </section>
 </main>
-<footer><div class="wrap"><span>OBD2 AI nie jest powiązany z firmą Kia.</span><div class="footlinks"><a href="https://github.com/HackerManMike/obd2-kia">GitHub</a><a href="https://suppi.pl/mich">Postaw kawę</a><a href="#gora">Do góry ↑</a></div></div></footer>
+<footer>
+<div class="wrap stats" role="group" aria-label="Statystyki">
+<div title="Przybliżona liczba odsłon od 22 grudnia 2026 r. (Count API)">
+<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>
+<strong id="pageviews">…</strong><span>Wyświetlenia strony</span></div>
+<div title="Liczba pobrań pliku ZIP w GitHub Releases">
+<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg>
+<strong id="downloads">…</strong><span>Pobrania programu</span></div>
+</div>
+<noscript><p style="text-align:center">Włącz JavaScript, aby zobaczyć statystyki.</p></noscript>
+<div class="wrap"><span>OBD2 AI nie jest powiązany z firmą Kia.</span><div class="footlinks"><a href="https://github.com/HackerManMike/obd2-kia">GitHub</a><a href="https://suppi.pl/mich">Postaw kawę</a><a href="#gora">Do góry ↑</a></div></div></footer>
+<script>
+(() => {
+  const format = new Intl.NumberFormat('pl-PL');
+  async function show(id, url, read) {
+    const number = document.getElementById(id);
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 9000);
+    try {
+      const response = await fetch(url, {cache:'no-store', credentials:'omit', referrerPolicy:'no-referrer', signal:controller.signal});
+      if (!response.ok) throw new Error();
+      const raw = read(await response.json());
+      if (!/^\d+$/.test(String(raw)) || !Number.isSafeInteger(Number(raw))) throw new Error();
+      number.textContent = format.format(Number(raw));
+    } catch {
+      number.textContent = '—';
+      number.title = 'Statystyka chwilowo niedostępna';
+    } finally { clearTimeout(timeout); }
+  }
+  function count() {
+    show('pageviews','https://countapi.mileshilliard.com/api/v1/hit/hackermanmike_obd2_kia_pages_20261222_f86b719a', data => data.value);
+    const file = document.querySelector('a.btn').href;
+    const tag = file.split('/').at(-2);
+    show('downloads','https://api.github.com/repos/HackerManMike/obd2-kia/releases/tags/' + tag,
+      data => data.assets.find(asset => asset.browser_download_url === file)?.download_count);
+  }
+  if (document.prerendering) document.addEventListener('prerenderingchange', count, {once:true});
+  else count();
+})();
+</script>
 </body></html>
+
